@@ -20,6 +20,11 @@ p.indent {
   text-indent: 0.2cm;
 }
 
+p:target {
+  background-color: #AFE1FF;
+  color: #1B204B;
+}
+
 h1,h2,h3,h4,h5 {
   padding: 0cm;
   margin: 0.2cm 0cm;
@@ -69,4 +74,9 @@ a[href^="mailto:"]::before
 a[href^="tel:"]::before
 {
   content: "📞";
+}
+
+:fullscreen
+{
+  background-color: #FFFFFF;
 }
