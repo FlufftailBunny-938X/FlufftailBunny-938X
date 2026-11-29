@@ -1,0 +1,39 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  background-color: #80A3FF;
+  color: #0314178;
+  font: 14px sans-serif;
+  text-align: left;
+}
+body {
+  padding: 14px;
+}
+
+p {
+  padding: 0px;
+  margin: 0px;
+  margin-bottom: 4px;
+}
+
+h1 {
+  texxt-align: left;
+  font-weight: bold;
+  color: #3470A3;
+  font: 32px sans-serif;
+}
+h2 {
+  text-align: center;
+  text-indent: 30px;
+  font: 30px sans-serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+a:hover {
+  text-decoration: solid underline;
+  color: #143770;
+}
