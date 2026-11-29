@@ -2,31 +2,47 @@
   box-sizing: border-box;
 }
 html {
-  background-color: #80A3FF;
-  color: #0314178;
-  font: 14px sans-serif;
+  background-color: #F3FEFF;
+  color: #030404;
+  font: 17px sans-serif;
   text-align: left;
 }
 body {
-  padding: 14px;
+  padding: 0.4cm;
 }
 
 p {
   padding: 0px;
-  margin: 0px;
-  margin-bottom: 4px;
+  margin: 0.3cm 0cm;
+}
+
+p.indent {
+  text-indent: 0.2cm;
+}
+
+h1,h2,h3,h4,h5 {
+  padding: 0cm;
+  margin: 0.2cm 0cm;
 }
 
 h1 {
   texxt-align: left;
   font-weight: bold;
   color: #3470A3;
-  font: 32px sans-serif;
+  font: 40px sans-serif;
+  font-weight: bold;
+  padding: 0cm;
+  margin: 0.2cm 0.23cm;
 }
 h2 {
   text-align: center;
   text-indent: 30px;
   font: 30px sans-serif;
+  margin: 0.2cm 0.24cm;
+}
+h3 {
+  font: 18px sans-serif;
+  font-weight: light;
 }
 
 a {
@@ -35,5 +51,22 @@ a {
 }
 a:hover {
   text-decoration: solid underline;
-  color: #143770;
+  color: #05072C;
+}
+
+p.dropcap {
+  initial-letter: 2;
+}
+
+a[href^="https://"]::before
+{
+  content: "🔗";
+}
+a[href^="mailto:"]::before
+{
+  content: "✉";
+}
+a[href^="tel:"]::before
+{
+  content: "📞";
 }
