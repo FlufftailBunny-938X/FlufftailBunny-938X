@@ -11,6 +11,11 @@ body {
   padding: 0.4cm;
 }
 
+:fullscreen
+{
+  background-color: #FFFFFF;
+}
+
 codeblock
 {
   font: monospace;
@@ -19,17 +24,17 @@ codeblock
 
 codeblock var
 {
-  color: #14183A;
+  color: #03148B;
 }
 
 codeblock data
 {
-  color: #147030;
+  color: #012086;
 }
 
 codeblock span.statement
 {
-  color: #727070;
+  color: #56565a;
 }
 
 div.error
@@ -122,7 +127,52 @@ a[href^="tel:"]::before
   content: "📞";
 }
 
-:fullscreen
+menu
 {
-  background-color: #FFFFFF;
+  list-style: none;
+  margin: 0.14cm 0.3cm;
+  text-indent: 0cm;
+}
+
+menu.list
+{
+  list-style: square;
+}
+
+button
+{
+  background-color: #727070;
+  color: #F3FEFF;
+  font: 14pt;
+  padding: 0.1cm;
+  border: outset 1px #8B8C8C;
+}
+
+button:active
+{
+  border: inset 1px #82828F;
+}
+
+nav.topbar
+{
+  display: flex;
+  flex-flow: row;
+  max-width: 240px;
+  box-align: center;
+  overflow: scroll;
+}
+
+div.base article
+{
+  background-color: #30303F;
+  color: #F3FEFF;
+  padding: 0.8cm;
+  border: 1px solid #F3FEFF;
+  border-radius: 0.7cm 0.3cm;
+  overflow: hidden;
+}
+
+div.base article h1
+{
+  font: 120% sans-serif;
 }
