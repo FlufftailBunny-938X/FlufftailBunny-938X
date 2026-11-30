@@ -11,6 +11,52 @@ body {
   padding: 0.4cm;
 }
 
+codeblock
+{
+  font-face: monospace;
+  font-weight: bold;
+}
+
+codeblock var
+{
+  color: #14183A;
+}
+
+codeblock data
+{
+  color: #147030;
+}
+
+codeblock span.statement
+{
+  color: #727070;
+}
+
+div.error
+{
+  background: #FF9C92;
+  color: #9C0F03;
+  padding: 0.2cm;
+  border: solid 1px #9C0F03;
+  border-left: solid 4px #9C0F03;
+  border-radius: 0.24cm;
+  width: auto;
+  max-width: 240px;
+}
+
+section.warning
+{
+  width: 140px;
+  overflow: scroll;
+  height: 400px;
+  padding: 0.2cm;
+  border: 2px inset #7A5814;
+  background: #F3E39B;
+  color: #7A5814;
+  font: 14px monospace;
+  float: right;
+}
+
 p {
   padding: 0px;
   margin: 0.3cm 0cm;
