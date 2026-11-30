@@ -1,0 +1,7 @@
+<!--This is a blacklist XML file listing all users that should not be allowed to access specific apps or games.-->
+<!--
+    This list is empty, but the format will take the following form:
+    <user name="username" description="description" reason="reason"/>
+
+    See the RULES.md file for details.
+-->
