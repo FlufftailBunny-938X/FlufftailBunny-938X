@@ -24,17 +24,6 @@
       }
   };
 
-  class SystemResourceObject extends AbstractObject
-  {
-    constructor()
-    {
-      super();
-      var map = reg_map[this];
-      map.buff = new ArrayBuffer(32);
-      map.dispose = false;
-    }
-  };
-
   // Profile details
   class ProfileDetails extends AbstractObject
   {
