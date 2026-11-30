@@ -13,7 +13,7 @@ body {
 
 codeblock
 {
-  font-face: monospace;
+  font: monospace;
   font-weight: bold;
 }
 
@@ -77,7 +77,7 @@ h1,h2,h3,h4,h5 {
 }
 
 h1 {
-  texxt-align: left;
+  text-align: left;
   font-weight: bold;
   color: #3470A3;
   font: 40px sans-serif;
