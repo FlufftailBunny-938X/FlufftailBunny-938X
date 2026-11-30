@@ -17,7 +17,84 @@
       {
         reg_map[this] = {}
       }
+      // Dispose function
+      [Symbol.dispose]()
+      {
+        delete reg_map[this];
+      }
   };
+
+  class SystemResourceObject extends AbstractObject
+  {
+    constructor()
+    {
+      super();
+      var map = reg_map[this];
+      map.buff = new ArrayBuffer(32);
+      map.dispose = false;
+    }
+    async [Symbol.asyncDispose]()
+    {
+      super();
+      var map = reg_map[this];
+      map.dispose = true;
+      delete map.buff;
+    }
+  };
+
+  // Profile details
+  class ProfileDetails extends AbstractObject
+  {
+    constructor()
+    {
+      super();
+      var map = reg_map[this] || {};
+      map.username = "";
+      map.display_name = "";
+      map.bio = "";
+    }
+    get username()
+    {
+      var map = reg_map[this] || {};
+      return map.username;
+    }
+    get display_name()
+    {
+      var map = reg_map[this] || {};
+      return map.display_name;
+    }
+    get bio()
+    {
+      var map = reg_map[this] || {};
+      return map.bio;
+    }
+    set username(v)
+    {
+      if (typeof v == "string")
+      {
+        var map = reg_map[this] || {};
+        map.username = v;
+      }
+    }
+    set display_name(v)
+    {
+      if (typeof v == "string")
+      {
+        var map = reg_map[this] || {};
+        map.display_name = v;
+      }
+    }
+    set bio(v)
+    {
+      if (typeof v == "string")
+      {
+        var map = reg_map[this] || {};
+        map.bio = v;
+      }
+    }
+  };
+
+  var ucache = {};
 
   var _render_list = [];
   // Abstract HTML element for rendering
@@ -85,10 +162,6 @@
       var map = reg_map[this];
       return await map.update();
     }
-    async notification()
-    {
-      var map = reg_map[this];
-    }
   };
 
   // Call timeout function periodically
@@ -111,7 +184,7 @@
   cb();
 
   // Frame element
-  class HTMLFrameElement extends HTMLMappedElement
+  class HTMLWidgetElement extends HTMLMappedElement
   {
     constructor()
     {
@@ -166,5 +239,5 @@
       slot.appendChild(wrapper);
     }
   };
-  customElements.define("panel", HTMLFrameElement);
+  customElements.define("panel", HTMLWidgetElement);
 })(); // Async run program
