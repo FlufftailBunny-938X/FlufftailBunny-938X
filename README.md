@@ -4,19 +4,6 @@ Hi there! I am Flufftail. This is my Github profile for web apps, games, and oth
 * [Github Pages](https://flufftailbunny-938x.github.io/FlufftailBunny-938X/)
 * [Wiki](https://github.com/FlufftailBunny-938X/FlufftailBunny-938X/wiki)
 
-# Favorite Foods
-* Pizza
-* Sandwiches
-* Hamburgers
-* Chicken
-
-# Favorite Snacks
-* Chocolate
-* Ice Cream
-* Bananas
-* Potato Chips
-
-# Hobbies
-* Dancing
-* Swimming
-* Videogames
+# Pages
+* [Rules](RULES.md)
+* [Reporting Bugs](SECURITY.md)
