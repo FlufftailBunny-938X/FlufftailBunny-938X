@@ -5,3 +5,12 @@
 
     See the RULES.md file for details.
 -->
+
+<blacklist>
+    <platform name="X" urlpattern="x.com/*">
+        <!--For users blacklisted on X.com-->
+    </platform>
+    <platform name="Github" urlpattern="github.io/">
+        <!--For users blacklisted from Github-->
+    </platform>
+</blacklist>
