@@ -96,6 +96,71 @@ main
   color: inherit;
 }
 
+main section.feed
+{
+  columns: 2;
+  width: 100%;
+  padding: 0.3cm;
+  margin: 0.4cm 0.4cm;
+  background: #03244A;
+  color: #A3F3FF;
+  font: 14pt sans-serif;
+  border: none;
+  border-radius: 0.2cm;
+  box-shadow: 0.1cm 0.1cm 0.3cm #0000007F;
+  height: 500px;
+  overflow: auto;
+}
+
+main section.feed article
+{
+  background-color: #F3FFFF;
+  color: #01078C;
+  padding: 0.7cm;
+  border-radius: 0.5cm;
+  font: 10pt sans-serif;
+  width: 100%;
+  overflow: auto;
+}
+main section.feed article.ai::after
+{
+  content: "Made with AI 🤖";
+  color: #0000007F;
+  font: 8pt sans-serif;
+}
+main section.feed article.sensitive
+{
+  filter: blur(0.3cm);
+}
+main section.feed article.sensitive:hover
+{
+  filter: blur(0cm);
+}
+main section.feed article h1
+{
+  font: 18pt sans-serif;
+}
+main section.feed article h2
+{
+  font: 15pt sans-serif;
+}
+main section.feed article.pinned::before
+{
+  content: "📌Pinned";
+  font: 8pt sans-serif;
+  color: #0405057F;
+}
+main section.feed article:has(:focus)
+{
+  border: 1px solid #01078C;
+}
+
+main section.feed article::selection
+{
+  background-color: #7090A3;
+  color: #34378B;
+}
+
 footer
 {
   position: absolute;
