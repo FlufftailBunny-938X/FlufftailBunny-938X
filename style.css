@@ -78,7 +78,6 @@ details:open::details-content
   filter: blur(0px);
 }
 
-/* Top bar styles */
 .topbar
 {
   background: #93E1FF;
@@ -108,50 +107,49 @@ details:open::details-content
   text-shadow: 0.1cm 0.1cm 0.3cm #00000070;
 }
 
-/* Body of text */
-.main
+.base
 {
   background: #709BF3;
   color: #03079B;
-  padding: 1.4cm;
+  padding: 4cm;
   font: 14pt sans-serif;
 }
 
-.main h1,h2,h3,h4,h5
+.base h1,h2,h3,h4,h5
 {
   font-family: sans-serif;
   text-align: left;
   color: #27308B;
 }
 
-.main h1
+.base h1
 {
   font-size: 50pt;
   font-weight: bolder;
 }
 
-.main h2
+.base h2
 {
   font-size: 23pt;
   font-weight: bold;
   font-style: italic;
 }
 
-.main h3
+.base h3
 {
   font-size: 14pt;
   font-style: italic;
   text-align: center;
 }
 
-.main h4
+.base h4
 {
   font-size: 14pt;
   font-weight: bolder;
   color: #5280A3;
 }
 
-.main article
+.base article
 {
   background: #14709A;
   color: #EFF3FF;
