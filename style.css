@@ -1,122 +1,38 @@
-* {
-  box-sizing: border-box;
-}
 html {
-  background-color: #F3FEFF;
-  color: #030404;
-  font: 17px sans-serif;
-  text-align: left;
+  background: #F3FEFF;
+  box-sizing: border-box;
+  color: #101214;
+  font: 12pt sans-serif;
+  font-weight: lighter;
+}
+*, *::before, *::after
+{
+  box-sizing: inherit;
 }
 body {
-  padding: 0.4cm;
+  padding: 0.3cm;
 }
 
-:fullscreen
+::selection
 {
-  background-color: #FFFFFF;
+  background-color: #303A40;
+  color: #FFF9F1;
 }
 
-codeblock
+a
 {
-  font: monospace;
-  font-weight: bold;
-}
-
-codeblock var
-{
-  color: #03148B;
-}
-
-codeblock data
-{
-  color: #012086;
-}
-
-codeblock span.statement
-{
-  color: #56565a;
-}
-
-div.error
-{
-  background: #FF9C92;
-  color: #9C0F03;
-  padding: 0.2cm;
-  border: solid 1px #9C0F03;
-  border-left: solid 4px #9C0F03;
-  border-radius: 0.24cm;
-  width: auto;
-  max-width: 240px;
-}
-
-section.warning
-{
-  width: 140px;
-  overflow: scroll;
-  height: 400px;
-  padding: 0.2cm;
-  border: 2px inset #7A5814;
-  background: #F3E39B;
-  color: #7A5814;
-  font: 14px monospace;
-  float: right;
-}
-
-p {
-  padding: 0px;
-  margin: 0.3cm 0cm;
-}
-
-p.indent {
-  text-indent: 0.2cm;
-}
-
-p:target {
-  background-color: #AFE1FF;
-  color: #1B204B;
-}
-
-h1,h2,h3,h4,h5 {
-  padding: 0cm;
-  margin: 0.2cm 0cm;
-}
-
-h1 {
-  text-align: left;
-  font-weight: bold;
-  color: #3470A3;
-  font: 40px sans-serif;
-  font-weight: bold;
-  padding: 0cm;
-  margin: 0.2cm 0.23cm;
-}
-h2 {
-  text-align: center;
-  text-indent: 30px;
-  font: 30px sans-serif;
-  margin: 0.2cm 0.24cm;
-}
-h3 {
-  font: 18px sans-serif;
-  font-weight: light;
-}
-
-a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
-a:hover {
-  text-decoration: solid underline;
-  color: #05072C;
-}
-
-p.dropcap {
-  initial-letter: 2;
-}
-
-a[href^="https://"]::before
+a:hover
 {
-  content: "🔗";
+  text-decoration: solid underline;
+  color: #05247B;
+}
+
+a[href^="#"]::before
+{
+  content: "📕";
 }
 a[href^="mailto:"]::before
 {
@@ -126,53 +42,116 @@ a[href^="tel:"]::before
 {
   content: "📞";
 }
-
-menu
+a[href^="https://"]::before
 {
-  list-style: none;
-  margin: 0.14cm 0.3cm;
-  text-indent: 0cm;
+  content: "🔗";
 }
 
-menu.list
+details
 {
-  list-style: square;
+  padding: 0.3cm;
+  background: #141717;
+  color: #80828F;
+  font: 12pt;
+  font-weight: normal;
 }
 
-button
+details:open::details-content
 {
-  background-color: #727070;
-  color: #F3FEFF;
-  font: 14pt;
   padding: 0.1cm;
-  border: outset 1px #8B8C8C;
+  width: 100%;
+  background: #3070C3;
+  color: #F3FEFF;
+  padding: 0.3cm;
+  font: 24px sans-serif;
+  border: 2px inset #707070;
+  border-radius: 0.1cm;
 }
 
-button:active
+/* Sensitive content */
+.sensitive
 {
-  border: inset 1px #82828F;
+  filter: blur(30px);
+}
+.sensitive:hover
+{
+  filter: blur(0px);
 }
 
-nav.topbar
+/* Top bar styles */
+.topbar
+{
+  background: #93E1FF;
+  color: #030F7B;
+  font: 14pt sans-serif;
+  padding: 0.4cm;
+}
+
+.topbar nav
 {
   display: flex;
   flex-flow: row;
-  max-width: 240px;
-  box-align: center;
-  overflow: scroll;
+  gap: 0.3cm;
 }
 
-div.base article
+.topbar nav article
 {
-  background-color: #30303F;
-  color: #F3FEFF;
+  display: box;
+  height: 100%;
+  background: #727070;
+  color: #FFF3F1;
+  border: 4px solid #FFF3F1;
+  border-radius: 0.3cm 0.3cm;
+  padding: 0cm;
+  margin: 0cm;
+  text-align: center;
+  text-shadow: 0.1cm 0.1cm 0.3cm #00000070;
+}
+
+/* Body of text */
+.maintext
+{
+  background: #A3A2A0;
+  color: #03010F;
   padding: 0.8cm;
-  border: 1px solid #F3FEFF;
-  border-radius: 0.7cm 0.3cm;
-  overflow: hidden;
 }
 
-div.base article h1
+blockquote.code
 {
-  font: 120% sans-serif;
+  font: 10px helvetica;
+  color: #8C8D8F;
+  background: #1F2024;
+  padding: 0.3cm;
+  text-wrap: unset;
+  overflow: auto;
+  text-align: left;
+  line-height: 100%;
+}
+
+blockquote.code var
+{
+  color: #14208A;
+  font-weight: bold;
+}
+blockquote.code span.statement
+{
+  color: #14E39B;
+}
+blockquote.code span.string
+{
+  color: #24A3A4;
+}
+blockquote.code a
+{
+  color: inherit;
+  text-decoration: solid underline;
+}
+blockquote.code a:hover
+{
+  color: #F3148B;
+}
+
+blockquote.code span.number
+{
+  color: #825030;
 }
