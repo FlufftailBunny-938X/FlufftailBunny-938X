@@ -13,12 +13,6 @@ body {
   padding: 0.3cm;
 }
 
-::selection
-{
-  background-color: #303A40;
-  color: #FFF9F1;
-}
-
 a
 {
   color: inherit;
@@ -68,7 +62,6 @@ details:open::details-content
   border-radius: 0.1cm;
 }
 
-/* Sensitive content */
 .sensitive
 {
   filter: blur(30px);
@@ -105,58 +98,6 @@ details:open::details-content
   margin: 0cm;
   text-align: center;
   text-shadow: 0.1cm 0.1cm 0.3cm #00000070;
-}
-
-.base
-{
-  background-color: #709BF3;
-  color: #03079B;
-  padding: 4cm;
-  font: 14pt sans-serif;
-}
-
-.base h1,h2,h3,h4,h5
-{
-  font-family: sans-serif;
-  text-align: left;
-  color: #27308B;
-}
-
-.base h1
-{
-  font-size: 50pt;
-  font-weight: bolder;
-}
-
-.base h2
-{
-  font-size: 23pt;
-  font-weight: bold;
-  font-style: italic;
-}
-
-.base h3
-{
-  font-size: 14pt;
-  font-style: italic;
-  text-align: center;
-}
-
-.base h4
-{
-  font-size: 14pt;
-  font-weight: bolder;
-  color: #5280A3;
-}
-
-.base article
-{
-  background: #14709A;
-  color: #EFF3FF;
-  padding: 0.5cm;
-  border-radius: 0.3cm;
-  width: 100%;
-  box-align: center;
 }
 
 span.dropcap
@@ -213,4 +154,58 @@ menu
 menu li
 {
   margin: 0cm;
+}
+
+.base
+{
+  font: 14pt sans-serif;
+  padding: 8cm;
+  background: #A3A4A4;
+  color: #303434;
+  text-align: left;
+  box-align: center;
+}
+
+.base h1,h2,h3,h4,h5
+{
+  font-family: sans-serif;
+  text-align: left;
+  color: #27308B;
+}
+
+.base h1
+{
+  font-size: 50pt;
+  font-weight: bolder;
+}
+
+.base h2
+{
+  font-size: 23pt;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.base h3
+{
+  font-size: 14pt;
+  font-style: italic;
+  text-align: center;
+}
+
+.base h4
+{
+  font-size: 14pt;
+  font-weight: bolder;
+  color: #5280A3;
+}
+
+.base article
+{
+  background: #14709A;
+  color: #EFF3FF;
+  padding: 0.5cm;
+  border-radius: 0.3cm;
+  width: 100%;
+  box-align: center;
 }
