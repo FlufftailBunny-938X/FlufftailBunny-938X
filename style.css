@@ -155,3 +155,14 @@ blockquote.code span.number
 {
   color: #825030;
 }
+
+menu
+{
+  list-style: none;
+  gap: 0.14cm;
+  margin: 0.1cm 0.14cm;
+}
+menu li
+{
+  margin: 0cm;
+}
