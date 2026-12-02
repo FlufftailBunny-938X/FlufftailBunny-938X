@@ -109,11 +109,61 @@ details:open::details-content
 }
 
 /* Body of text */
-.maintext
+.main
 {
-  background: #A3A2A0;
-  color: #03010F;
-  padding: 0.8cm;
+  background: #709BF3;
+  color: #03079B;
+  padding: 1.4cm;
+  font: 14pt sans-serif;
+}
+
+.main h1,h2,h3,h4,h5
+{
+  font-family: sans-serif;
+  text-align: left;
+  color: #27308B;
+}
+
+.main h1
+{
+  font-size: 50pt;
+  font-weight: bolder;
+}
+
+.main h2
+{
+  font-size: 23pt;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.main h3
+{
+  font-size: 14pt;
+  font-style: italic;
+  text-align: center;
+}
+
+.main h4
+{
+  font-size: 14pt;
+  font-weight: bolder;
+  color: #5280A3;
+}
+
+.main article
+{
+  background: #14709A;
+  color: #EFF3FF;
+  padding: 0.5cm;
+  border-radius: 0.3cm;
+  width: 100%;
+  box-align: center;
+}
+
+span.dropcap
+{
+  initial-letter: 3;
 }
 
 blockquote.code
