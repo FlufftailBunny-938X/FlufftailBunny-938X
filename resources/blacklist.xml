@@ -1,14 +1,16 @@
 <!--This is a blacklist XML file listing all users that should not be allowed to access specific apps or games.-->
 <!--
     This list is empty, but the format will take the following form:
-    <user name="username" description="description" reason="reason"/>
+    <user name="username" reason="reason"/>
 
     See the RULES.md file for details.
 -->
 
 <blacklist>
     <platform name="X" urlpattern="x.com/*">
-        <!--For users blacklisted on X.com-->
+        <user name="TRIPSTER0" reason="Harassment">
+            <source url="https://x.com/Nintendo42507/status/2127787361304007024"/>
+        </user>
     </platform>
     <platform name="Github" urlpattern="github.io/">
         <!--For users blacklisted from Github-->
