@@ -99,14 +99,14 @@ main
 main section.feed
 {
   columns: 2;
-  column-gap: 0.2cm;
+  box-align: center;
   width: 100%;
+  max-width: 300px;
   padding: 0.5cm;
   background: linear-gradient(horizontal #A3A7FF #C3EFF3);
   color: #343740;
   font: 14pt sans-serif;
   border: none;
-  border-radius: 0.2cm;
 }
 
 main section.feed article
@@ -114,10 +114,10 @@ main section.feed article
   background-color: #F3FFFF;
   color: #01078C;
   padding: 0.7cm;
-  margin: 0.4cm;
+  margin: 0.8cm;
   border-radius: 0.5cm;
   box-shadow: 0.1cm 0.1cm 0.3cm #0000007F;
-  font: 10pt sans-serif;
+  font: 12pt sans-serif;
   width: 100%;
   overflow: auto;
 }
@@ -137,11 +137,13 @@ main section.feed article.sensitive:hover
 }
 main section.feed article h1
 {
-  font: 18pt sans-serif;
+  font: 20pt sans-serif;
+  text-align: center;
 }
 main section.feed article h2
 {
-  font: 15pt sans-serif;
+  font: 16pt sans-serif;
+  text-align: center;
 }
 main section.feed article.pinned::before
 {
