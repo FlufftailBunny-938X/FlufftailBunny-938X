@@ -100,7 +100,7 @@ main
 
 main section.feed
 {
-  float: right;
+  float: left;
   box-align: center;
   max-width: 400px;
   padding: 0.2cm;
@@ -118,9 +118,10 @@ main section.feed article
   color: #01078C;
   padding: 0.3cm;
   border-radius: 0.25cm;
+  border: 2px solid #000000;
   box-shadow: inset 0.1cm 0.1cm 0.15cm #0000007F;
   font: 12pt sans-serif;
-  width: calc((100%) - (1.0cm))
+  width: calc((100%) - (1.0cm));
 }
 main section.feed article.ai::after
 {
