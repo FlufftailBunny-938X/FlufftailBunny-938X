@@ -105,7 +105,7 @@ main section.feed
   max-width: 400px;
   padding: 0.2cm;
   box-sizing: border-box;
-  background: linear-gradient(horizontal #A3A7FF #C3EFF3);
+  background: #83A3AF;
   color: #343740;
   font: 14pt sans-serif;
   border: none;
@@ -116,8 +116,8 @@ main section.feed article
   box-sizing: inherit;
   background-color: #73A3FF;
   color: #01078C;
-  padding: 0.3cm;
-  border-radius: 0.25cm;
+  padding: 0.1cm;
+  border-radius: 0.05cm;
   border: 2px solid #000000;
   box-shadow: inset 0.1cm 0.1cm 0.15cm #0000007F;
   font: 12pt sans-serif;
