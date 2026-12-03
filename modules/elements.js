@@ -1,407 +1,268 @@
 (async function() {
-  var reg_map = {}
-
-  class HTMLMappedElement extends HTMLElement
+  var registry = new Map();
+  class HTMLRegisteredElement extends HTMLElement
   {
     constructor()
     {
       super();
-      reg_map[this] = {}
+      registry.set(this, {});
     }
   };
 
-  // Abstract raw object type
-  class AbstractObject
-  {
-      constructor()
-      {
-        reg_map[this] = {}
-      }
-      // Dispose function
-      [Symbol.dispose]()
-      {
-        delete reg_map[this];
-      }
-  };
-
-  // Profile details
-  class ProfileDetails extends AbstractObject
+  class RegisteredObject
   {
     constructor()
     {
-      super();
-      var map = reg_map[this] || {};
-      map.username = "";
-      map.display_name = "";
-      map.bio = "";
+      registry.set(this, {});
     }
+  };
+
+  // A storage unit
+  class StorageUnit extends RegisteredObject
+  {
+    // Creates a Far Pointer address for
+    // a 16-bit system given a segment
+    // address and an offset
+    static mk_fp(seg, off)
+    {
+      if (typeof(seg) != "number") return NaN;
+      if (typeof(off) != "number") return NaN;
+      seg = Math.floor(seg);
+      off = Math.floor(off);
+      seg &= 0xFFFF;
+      off &= 0xFFFF;
+      return (seg << 16) | off;
+    }
+
+    // Returns the segment value of a Far
+    // Pointer in a 16-bit system
+    static fp_seg(fp)
+    {
+      if (typeof(fp) != "number") return NaN;
+      fp = Math.floor(fp);
+      return (fp >> 16) & 0xFFFF;
+    }
+
+    // Returns the offset of a Far Pointer
+    // value in a 16-bit system
+    static fp_off(fp)
+    {
+      if (typeof(fp) != "number") return NaN;
+      fp = Math.floor(fp);
+      return fp & 0xFFFF;
+    }
+
+    // Constructor
+    constructor()
+    {
+      super();
+      var md = registry.get(this);
+      var ab = new SharedArrayBuffer(mk_fp(0x100, 0x00));
+      md.buffer = ab;
+    }
+
+    // Returns a slice at a given offset
+    get_slice(offset, size)
+    {
+      if (typeof(offset) != "number") return null;
+      if (typeof(size) != "number") return null;
+      offset = Math.floor(offset);
+      size = Math.floor(size);
+      size = Math.max(size, 0);
+      var offset1 = offset;
+      var offset2 = offset1 + size;
+      var md = registry.get(this);
+      var ab = md.buffer;
+      if (offset1 < 0 || offset2 > ab.byteLength)
+        return null;
+      return ab.slice(offset1, offset2);
+    }
+
+    // Place a slice of data directly into
+    // the internal buffer
+    put_slice(offset, data)
+    {
+      if (typeof(offset) != "number") return false;
+      if (!data instanceof ArrayBuffer) return false;
+      var size = data.byteLength;
+      offset = Math.floor(offset);
+      var offset1 = offset;
+      var offset2 = offset1 + size;
+      var md = registry.get(this);
+      var ab = md.buffer;
+      if (offset1 < 0 || offset2 > ab.byteLength)
+        return false;
+      ab.set(data, offset1);
+      return true;
+    }
+
+    // A memory buffer
+    get memory()
+    {
+      var md = registry.get(this);
+      var ab = md.buffer;
+      return ab
+    }
+
+    // Returns the string from an internal buffer
+    get_string(offset, size)
+    {
+      if (typeof(offset) != "number") return "";
+      if (typeof(size) != "number") return "";
+      offset = Math.floor(offset);
+      size = Math.floor(size);
+      size = Math.max(size, 0);
+      var offset1 = offset;
+      var offset2 = offset1 + size;
+      var md = registry.get(this);
+      var ab = md.buffer;
+      if (offset1 < 0 || offset2 > ab.byteLength)
+        return "";
+      
+      // Get a zero-terminated string
+      var slice = ab.slice(offset1, offset2);
+      return String.fromCharCode(slice);
+    }
+
+    // Stores a UTF8 string value
+    put_string(offset, size, str)
+    {
+      if (typeof(offset) != "number") return false;
+      if (typeof(size) != "number") return false;
+      if (!str instanceof String) return false;
+      offset = Math.floor(offset);
+      size = Math.floor(size);
+      if (size <= 0) return false;
+      var offset1 = offset;
+      var offset2 = offset1 + size;
+      var md = registry.get(this);
+      var ab = md.buffer;
+      if (offset1 < 0 || offset2 > ab.byteLength)
+        return false;
+      
+      // Create a UTF8 array
+      var codes = new Uint8Array(size);
+      var len = str.length;
+      len = Math.min(len, size);
+
+      // Convert the string's contents into a UTF8 code pattern
+      for (var i=0; i<len; i++)
+      {
+        var code = str.charCodeAt(i) & 0xFF;
+        codes[i] = code;
+      }
+      var buff = new ArrayBuffer(codes);
+      ab.set(offset1, buff);
+      return true;
+    }
+  };
+
+  class LocalUser extends StorageUnit
+  {
+    // Enumerates account age
+    static AgeGroup = {
+      AG_UNDER_13: 0,
+      AG_13_TO_16: 1,
+      AG_16_TO_18: 2,
+      AG_ABOVE_18: 3
+    };
+
+    // Account gender
+    static Gender = {
+      GENDER_UNSPECIFIED: 0,
+      GENDER_MALE: 1,
+      GENDER_FEMALE: 2,
+      GENDER_NON_BINARY: 3
+    };
+
+    // Reason account may be blacklisted
+    static AccountBlacklistReason = {
+      ABL_NONE: 0,
+      ABL_SPAM: 1,
+      ABL_SAFEtY: 2,
+      ABL_MISC: 3
+    };
+
+    // Collection of flags
+    static Flags = {
+
+      // Enable this flag if the user account
+      // has WebAssembly application turned
+      // on
+      ACF_WASM_ENGINE_ALLOWED: 0x0001,
+      
+      // Enable if the user has opted into
+      // data collection for platforms such
+      // as Stoat or Discord.
+      ACF_DATA_WEBHOOK_OPT_IN: 0x0002,
+
+      // Enable if the user's preferences
+      // indicate dark mode
+      ACF_DARK_MODE: 0x0004,
+
+      // Enable if the user has Large Icons
+      // enabled.
+      ACF_LARGE_ICONS: 0x0008,
+
+      // Set if the Web App has fully
+      // installed the 16-bit module.
+      ACF_IMOD_INSTALLED: 0x0010
+
+    };
+
+    // Constructor
+    constructor()
+    {
+      super();
+      this.username = "Annonymous";
+      this.display_name = "Annonymous";
+    }
+
+    // The account username
     get username()
     {
-      var map = reg_map[this] || {};
-      return map.username;
+      return this.get_string(0, 16);
     }
+    set username(username)
+    {
+      this.set_string(0, 16, username);
+    }
+
+    // The display name
     get display_name()
     {
-      var map = reg_map[this] || {};
-      return map.display_name;
+      return this.get_string(16, 48);
     }
-    get bio()
+    set display_name(name)
     {
-      var map = reg_map[this] || {};
-      return map.bio;
+      this.set_string(16, 48, name);)
     }
-    set username(v)
+
+    // A single byte to determine the
+    // account restrictions
+    get restriction_byte()
     {
-      if (typeof v == "string")
-      {
-        var map = reg_map[this] || {};
-        map.username = v;
-      }
+      var mem = new DataView(this.memory);
+      return mem.getUint8(64);
     }
-    set display_name(v)
+    set restriction_byte(v)
     {
-      if (typeof v == "string")
-      {
-        var map = reg_map[this] || {};
-        map.display_name = v;
-      }
+      if (typeof(v) != "number") return;
+      v = Math.floor(v) & 0xFF;
+      var mem = new DataView(this.memory);
+      mem.setUint8(64, v);
     }
-    set bio(v)
+
+    // Flags
+    get flags()
     {
-      if (typeof v == "string")
-      {
-        var map = reg_map[this] || {};
-        map.bio = v;
-      }
+      var mem = new DataView(this.memory);
+      return mem.getUint16(65);
+    }
+    set flags(v)
+    {
+      var mem = new DataView(this.memory);
+      mem.setUint16(65, v);
     }
   };
-
-  class ServiceStream extends AbstractObject
-  {
-    constructor()
-    {
-      super();
-      var map = reg_map[this] || {};
-      reg_map[this] = map;
-
-      // Begin loading promise
-      var promise = (async function(){
-        var stream = await navigator.mediaDevices.getDisplayMedia({video: true, audio: true});
-        map.stream = stream;
-        map.ready = false;
-        map.on_ready = new Set();
-        map.on_closed = new Set()
-
-        // Wait for user input
-        var video = [];
-        var audio = [];
-        await Promise.all([
-          await (async function(){
-            video = await stream.getVideoTracks();
-          })(),
-          await (async function(){
-            audio = await stream.getAudioTracks();
-          })()
-        ]);
-        map.video = video;
-        map.audio = audio;
-
-        // On notify for stream
-        for (var vttrack of video)
-        {
-          vttrack.onended = async function(){
-            await this.close();
-          };
-        }
-        for (var atrack of audio)
-        {
-          atrack.onended = async function(){
-            await this.close();
-          };
-        }
-        var promlist = [];
-        for (var callback of map.on_ready.entries())
-        {
-          if (callback instanceof Function)
-          {
-            promlist.push(callback);
-          }
-        }
-        map.ready = true;
-        await Promise.all(promlist);
-      })().catch(function(err){
-        console.warn(err);
-      });
-      map.promise = promise;
-    }
-    async [Symbol.asyncDispose]()
-    {
-      // Wrapper for close method
-      await this.close();
-    }
-
-    // Called whenever the stream ends
-    async close()
-    {
-      var map = reg_map[this] || {};
-
-      // Wait for promise
-      var promise = map.promise;
-      if (!promise instanceof Promise) return;
-      await promise;
-
-      // Ignore if already closed
-      if (!map.ready) return;
-      if (!"video" in map) return;
-      if (!"audio" in map) return;
-      if (!"stream" in map) return;
-
-      // Begin closing stream
-      var stream = map.stream;
-      var video = map.video;
-      var audio = map.audio;
-      var coll = [];
-      var on_close = map.on_closed;
-      for (var a of on_close)
-      {
-        if (a instanceof Function)
-        {
-          coll.push(a);
-        }
-      }
-      var promise = Promise.all(coll);
-      await promise;
-      stream.close();
-
-      // Indicate "closed" status
-      delete map.stream;
-      delete map.video;
-      delete map.audio;
-      delete map.promise;
-      map.ready = false;
-    }
-
-    // A property that returns a Promise
-    // which resolves to a video object.
-    get video()
-    {
-      var map = reg_map[this];
-      if (!map.ready) return null;
-      if (!"stream" in map) return null;
-      if (!"promise" in map) return null;
-      return (async function(){
-        await map.promise;
-        var stream = map.stream;
-        if (stream !== null)
-        {
-          var video = document.createElement("video");
-          video.stream = stream;
-          var p1 = new Promise(async (resolve, reject)=>{
-            video.onload = function(){
-              resolve();
-            }
-            video.onerror = function(){
-              reject(WebTransportError("Unable to load stream"));
-            }
-          });
-          var p2 = video.play();
-          await Promise.all([p1, p2]);
-          return video;
-        }
-      });
-    }
-  };
-
-  class DynamicHandle extends AbstractObject
-  {
-    constructor()
-    {
-      super();
-      var map = reg_map[this];
-      map.events = new Map();
-    }
-    bind(name, func)
-    {
-      if (!(typeof name == "string")) return;
-      if (!func instanceof Function) return;
-      var map = reg_map[this];
-      var evh = map.events;
-
-      if (!evh.has(name))
-      {
-        evh.set(name, new Set());
-      }
-
-      var set = evh.get(name);
-      if (set.has(func)) return;
-      set.add(func);
-    }
-
-    // Calls all event callbacks at once,
-    // returning an object mapping the
-    // functions to their respective values.
-    async fire(name, ...f)
-    {
-      var map = reg_map[this];
-      var ev = map.events;
-      if (!ev.has(name)) return;
-      var coll = {};
-      var list = [];
-      for (var ent in ev.entries().toArray())
-      {
-        var pfunc = (async function(){
-          var result = ent.call(this, ...f);
-          coll[ent] = result;
-        })();
-        list.push(pfunc);
-      }
-      await Promise.all(list);
-      return coll;
-    }
-  };
-
-  var _render_list = [];
-  // Abstract HTML element for rendering
-  class HTMLRenderingObject extends HTMLMappedElement
-  {
-    constructor()
-    {
-      super();
-      var map = reg_map[this];
-      var shadow = this.attachShadow({modfe: "open"});
-      var canvas = document.createElement("canvas");
-      var slot = document.createElement("slot");
-      shadow.appendChild(canvas);
-      canvas.appendChild(slot);
-      var gl = null;
-      var context = null;
-      try {
-        gl = canvas.getContext("webgl2");
-      }
-      catch (err)
-      {
-        try
-        {
-          context = canvas.getContext("2d");
-        }
-        catch (err2)
-        {
-          if ((err2 instanceof Error) && (err instanceof Error))
-          {
-            shadow.removeChild(canvas);
-            canvas.removeChild(slot);
-            var msg2 = err2.message;
-            var msg = err.message;
-            var aggregate = [msg, msg2];
-            var ul = document.createElement("ul");
-            shadow.appendChild(ul);
-            for (var pmsg of aggregate)
-            {
-              var li = document.createElement("li");
-              li.textContent = pmsg;
-              ul.appendChild(li);
-            }
-            var div = document.createElement("div");
-            div.style = `
-              margin: 0.3cm 0.05cm;
-            `;
-            shadow.appendChild(div);
-            div.appendChild(slot);
-          }
-        }
-      }
-      map.canvas = canvas;
-      map.gl = gl;
-      map.context = context;
-      map.valid = (gl !== null) && (context !== null);
-
-      var update_func = function(){
-        return;
-      };
-      map.update = update_func;
-      _render_list.append(this);
-    }
-    async refresh()
-    {
-      var map = reg_map[this];
-      return await map.update();
-    }
-  };
-
-  // Call timeout function periodically
-  // each time.
-  var timeout = -1;
-  var cb;
-  cb = function()
-  {
-    if (timeout >= 0)
-      clearTimeout(timeout);
-    timeout = setTimeout(function(){
-      for (var rs of _render_list)
-      {
-        var map = reg_map[rs];
-        map.update();
-      }
-      cb();
-    });
-  };
-  cb();
-
-  // Frame element
-  class HTMLWidgetElement extends HTMLMappedElement
-  {
-    constructor()
-    {
-      super();
-      var shadow = this.attachShadow({mode: "open"});
-      var slot = document.createElement("slot");
-      var style = document.createElement("style");
-      style.textContent = `
-        :root {
-          padding: 0.2cm;
-        }
-      `
-      shadow.appendChild(style);
-      var wrapper = document.createElement("div");
-      wrapper.class = "windowframe";
-      wrapper.style = `
-        position: absolute;
-        left: 0%;
-        top: 0%;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-      `;
-      shadow.appendChild(wrapper);
-      var caption = document.createelement("div");
-      caption.style = `
-        position: absolute;
-        left: 0%;
-        top: 0%;
-        width: 100%;
-        height: calc((14pt) + (8px));
-        padding: 8px;
-        font: 12pt sans-serif;
-        text-align: center;
-        color: #242F30;
-      `;
-      caption.class = "captionframe";
-      wrapper.appendChild(caption);
-      var body = document.createElement("div");
-      body.style = `
-        position: absolute;
-        left: 2px;
-        top: calc((10px) + (14pt));
-        width: calc((100%) - (4px));
-        height: calc((100%) - (14pt) - (20px));
-        background-color: #FFFFFF;
-        border: 2pt inset #626262;
-        overflow: hidden;
-      `;
-      body.class = "windowclient";
-      wrapper.appendChild(body);
-      slot.appendChild(wrapper);
-    }
-  };
-  customElements.define("panel", HTMLWidgetElement);
 })(); // Async run program

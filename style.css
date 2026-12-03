@@ -91,24 +91,24 @@ main
   width: 100%;
   height: calc((100%) - (160px));
   overflow: auto;
-  padding: 0.8cm;
+  padding: 0.4cm;
   background: inherit;
   color: inherit;
 }
 
 main section.feed
 {
-  columns: 3;
-  column-gap: 0.3cm;
+  columns: 2;
+  column-gap: 0.8cm;
+  gap: 0.3cm;
   width: 100%;
   scroll-padding: 0.2cm;
   padding: 0.3cm;
-  background: #03244A;
-  color: #A3F3FF;
+  background: linear-gradient(horizontal #A3A7FF #C3EFF3);
+  color: #343740;
   font: 14pt sans-serif;
   border: none;
   border-radius: 0.2cm;
-  box-shadow: 0.1cm 0.1cm 0.3cm #0000007F;
   height: 500px;
   overflow: auto;
 }
@@ -119,6 +119,7 @@ main section.feed article
   color: #01078C;
   padding: 0.7cm;
   border-radius: 0.5cm;
+  box-shadow: 0.1cm 0.1cm 0.3cm #0000007F;
   font: 10pt sans-serif;
   width: 100%;
   overflow: auto;
