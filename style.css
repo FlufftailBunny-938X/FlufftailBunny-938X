@@ -100,8 +100,8 @@ main
 
 main section.feed
 {
+  float: right;
   box-align: center;
-  width: 100%;
   max-width: 400px;
   padding: 0.5cm;
   background: linear-gradient(horizontal #A3A7FF #C3EFF3);
@@ -115,12 +115,11 @@ main section.feed article
   background-color: #F3FFFF;
   color: #01078C;
   padding: 0.7cm;
-  margin: 0.8cm;
+  margin: 1.4cm;
   border-radius: 0.5cm;
-  box-shadow: 0.1cm 0.1cm 0.3cm #0000007F;
+  box-shadow: inset 0.1cm 0.1cm 0.3cm #0000007F;
   font: 12pt sans-serif;
   width: 100%;
-  overflow: auto;
 }
 main section.feed article.ai::after
 {
