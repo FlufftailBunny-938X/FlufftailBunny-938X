@@ -100,17 +100,14 @@ main section.feed
 {
   columns: 2;
   column-gap: 0.8cm;
-  gap: 0.3cm;
+  gap: 0.5cm;
   width: 100%;
-  scroll-padding: 0.2cm;
-  padding: 0.3cm;
+  padding: 0.5cm;
   background: linear-gradient(horizontal #A3A7FF #C3EFF3);
   color: #343740;
   font: 14pt sans-serif;
   border: none;
   border-radius: 0.2cm;
-  height: 500px;
-  overflow: auto;
 }
 
 main section.feed article

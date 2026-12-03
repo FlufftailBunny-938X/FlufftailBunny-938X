@@ -5,7 +5,7 @@
     },
     "Levels": {
         "Programming": 1,
-        "Combat": 0,
+        "Combat": 1,
         "Charisma": 1,
         "Design": 1,
         "Literature": 0
