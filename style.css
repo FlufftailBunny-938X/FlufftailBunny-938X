@@ -98,10 +98,11 @@ main
 
 main section.feed
 {
-  columns: 2;
+  columns: 3;
+  column-gap: 0.3cm;
   width: 100%;
+  scroll-padding: 0.2cm;
   padding: 0.3cm;
-  margin: 0.4cm 0.4cm;
   background: #03244A;
   color: #A3F3FF;
   font: 14pt sans-serif;
