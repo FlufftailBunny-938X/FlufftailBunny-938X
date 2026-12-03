@@ -94,11 +94,12 @@ main
   padding: 0.4cm;
   background: inherit;
   color: inherit;
+  box-align: center;
+  text-align: left;
 }
 
 main section.feed
 {
-  columns: 2;
   box-align: center;
   width: 100%;
   max-width: 300px;
