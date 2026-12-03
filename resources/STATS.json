@@ -1,0 +1,13 @@
+{
+    "Wallet": {
+        "Gold": 0,
+        "Diamonds": 0
+    },
+    "Levels": {
+        "Programming": 1,
+        "Combat": 0,
+        "Charisma": 0,
+        "Design": 1,
+        "Literature": 0
+    }
+}
