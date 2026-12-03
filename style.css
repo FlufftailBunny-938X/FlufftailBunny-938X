@@ -114,11 +114,11 @@ main section.feed
 main section.feed article
 {
   box-sizing: inherit;
-  background-color: #F3FFFF;
+  background-color: #73A3FF;
   color: #01078C;
-  padding: 0.7cm;
-  border-radius: 0.5cm;
-  box-shadow: inset 0.1cm 0.1cm 0.3cm #0000007F;
+  padding: 0.3cm;
+  border-radius: 0.25cm;
+  box-shadow: inset 0.1cm 0.1cm 0.15cm #0000007F;
   font: 12pt sans-serif;
   width: calc((100%) - (1.0cm))
 }
