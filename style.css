@@ -99,8 +99,7 @@ main
 main section.feed
 {
   columns: 2;
-  column-gap: 0.8cm;
-  gap: 0.5cm;
+  column-gap: 0.2cm;
   width: 100%;
   padding: 0.5cm;
   background: linear-gradient(horizontal #A3A7FF #C3EFF3);
@@ -115,6 +114,7 @@ main section.feed article
   background-color: #F3FFFF;
   color: #01078C;
   padding: 0.7cm;
+  margin: 0.4cm;
   border-radius: 0.5cm;
   box-shadow: 0.1cm 0.1cm 0.3cm #0000007F;
   font: 10pt sans-serif;
