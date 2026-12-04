@@ -7,7 +7,10 @@
         "Programming": 1,
         "Combat": 1,
         "Charisma": 1,
-        "Design": 1,
-        "Literature": 0
+        "Design": 2,
+        "Literature": 0,
+        "Gaming": 0,
+        "Romance": 0,
+        "Social": 4
     }
 }
