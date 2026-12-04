@@ -170,6 +170,19 @@ main section.feed article::selection
   color: #34378B;
 }
 
+main section.feed article.sys
+{
+  background-color: #727070;
+  color: #E3EFF2;
+}
+
+main section.feed article.sys::after
+{
+  content: "⚙ System";
+  font-size: 8pt sans-serif;
+  color: #0000007F;
+}
+
 footer
 {
   position: absolute;
