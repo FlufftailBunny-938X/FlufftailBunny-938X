@@ -2,7 +2,7 @@ html {
   background: #F3FEFF;
   box-sizing: border-box;
   color: #101214;
-  font: 12pt sans-serif;
+  font: 18pt sans-serif;
   font-weight: lighter;
 }
 *, *::before, *::after
@@ -11,6 +11,48 @@ html {
 }
 body {
   padding: 0.3cm;
+}
+
+h1,h2,h3,h4
+{
+  color: inherit;
+  padding: 0cm;
+  margin: 0cm;
+  text-align: left;
+  font-weight: normal;
+  font-style: inherit;
+}
+
+h1
+{
+  font: 40pt sans-serif;
+  margin: 0.3cm 0.05cm;
+  font-weight: bolder;
+}
+
+h2
+{
+  font: 30pt sans-serif;
+  margin: 0.14cm 0.02cm;
+}
+
+h3
+{
+  font: 27pt sans-serif;
+  margin: 0.1cm 0.03cm;
+}
+
+h4
+{
+  font: 20pt sans-serif;
+  font-style: italic;
+  font-weight: bold;
+  margin: 0.1cm 0.05cm;
+}
+
+h1,h2,h3,h4
+{
+  margin-top: 140%;
 }
 
 a
@@ -231,4 +273,3 @@ details:open summary
   font: 13pt sans-serif;
   text-align: left;
 }
-
