@@ -1,18 +1,99 @@
 <!--This is a blacklist XML file listing all users that should not be allowed to access specific apps or games.-->
 <!--
-    This list is empty, but the format will take the following form:
-    <user name="username" reason="reason"/>
+    Inside each <user> tag could be a text
+    content fully describing evidence that
+    warrants the user to be added to the
+    blacklist. However, certain items on
+    that list are available.
 
-    See the RULES.md file for details.
+    Attributes for <user>
+    -   id
+        A unique identifier of the user. This
+        can be used as fingerprinting is used
+        often by some sites when enforcement
+        action is taken.
+        It can also be used for debugging.
+    
+    -   x
+        This attribute is present if the user
+        was blacklisted from X.com (Twitter).
+        It points to the user's X handle.
+        Companies and influencers, if the person
+        is listed here, then you could (and
+        should) mute them immediately, instead
+        of blocking them.
+    
+    -   github
+        This attribute is present if the user
+        was blacklisted from Github.
+        Developers, if the user is listed here,
+        then do not accept contributions, fork
+        requests, or pull requests from them.
+    
+    -   roblox
+        This attribute is present if the user
+        is blacklisted from Roblox. It points
+        to the last known username, followed
+        by the hashtag and user ID, similar to
+        how Discord used to format usernames.
+        If the account is blacklisted from
+        Roblox, ignore all friend requests
+        from them and do not interact with
+        them, whether it is a trade request,
+        messaging, or other feature.
+    
+    -   pastebin
+        For pastebin users, this is the
+        login username of the pastebin user
+        that is blacklisted.
+    
+    Attributes for the <case> tag
+    -   id
+        This attribute contains the unique
+        case number of the registered case
+        showing accounts that violate the
+        rules listed in SECURITY.md.
+    
+    -   type
+        The type of case can be:
+        
+        -   "spam"
+            Spam or clcikbait
+        
+        -   "child-safety"
+            Child safety risk or violation
+        
+        -   "scamming"
+            Scamming, money laundering,
+            or other illicit operations
+        
+        -   "bullying"
+            Cyber bullying
+        
+        -   "controversial"
+            User(s) may have been involved
+            in controversial interactions
+        
+        -   "miscellaneous"
+            The case is not categorized.
+    
+    The following list is also available for
+    others to review.
+    https://blockedforaireply.com/api/accounts.json
+
+    You can just view the SECURITY.md file.
+    https://github.com/FlufftailBunny-938X/FlufftailBunny-938X/blob/main/SECURITY.md
 -->
 
-<blacklist>
-    <platform name="X" urlpattern="x.com/*">
-        <user name="TRIPSTER0" reason="Harassment">
-            <source url="https://x.com/Nintendo42507/status/2127787361304007024"/>
-        </user>
-    </platform>
-    <platform name="Github" urlpattern="github.io/">
-        <!--For users blacklisted from Github-->
-    </platform>
-</blacklist>
+<case id="34A373C4" type="controversial">
+    Ruben Sim and Schlep have been known for lobbying
+    unconstitutional laws such as ID checks. However,
+    after the Chris Hansen debacle that had occurred,
+    several governments have began passing laws that
+    violated the rights of Americans, including
+    mandatory ID checks to access social media.
+    Several once fans and critics have since disliked
+    both Ruben Sim and Schlep.
+    <user x="realRubenSim" reason="controversial-behavior"/>
+    <user x="realSchlep" reason="controversial-behavior"/>
+</case>

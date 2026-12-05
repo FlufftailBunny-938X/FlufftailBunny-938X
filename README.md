@@ -6,4 +6,4 @@ Hi there! I am Flufftail. This is my Github profile for web apps, games, and oth
 
 # Pages
 * [Rules](RULES.md)
-* [Reporting Bugs](SECURITY.md)
+* [SECURITY.md](SECURITY.md)

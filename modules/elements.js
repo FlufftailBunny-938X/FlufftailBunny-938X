@@ -140,129 +140,51 @@
       if (offset1 < 0 || offset2 > ab.byteLength)
         return false;
       
-      // Create a UTF8 array
-      var codes = new Uint8Array(size);
-      var len = str.length;
-      len = Math.min(len, size);
-
-      // Convert the string's contents into a UTF8 code pattern
-      for (var i=0; i<len; i++)
-      {
-        var code = str.charCodeAt(i) & 0xFF;
-        codes[i] = code;
-      }
-      var buff = new ArrayBuffer(codes);
-      ab.set(offset1, buff);
-      return true;
+      // Overwrite the string LValue
+      var chars = Array.from(str).map((v)=>v.charCodeAt(0));
+      chars = Uint8Array.from(chars);
+      var ab = chars.buffer;
+      var copy = new ArrayBuffer(size);
+      var slice = ab.slice(Math.min(ab.byteLength, size));
+      copy.set(slice, 0);
+      this.put_slice(offset1, copy)
     }
   };
 
   class LocalUser extends StorageUnit
   {
-    // Enumerates account age
-    static AgeGroup = {
-      AG_UNDER_13: 0,
-      AG_13_TO_16: 1,
-      AG_16_TO_18: 2,
-      AG_ABOVE_18: 3
-    };
-
-    // Account gender
-    static Gender = {
-      GENDER_UNSPECIFIED: 0,
-      GENDER_MALE: 1,
-      GENDER_FEMALE: 2,
-      GENDER_NON_BINARY: 3
-    };
-
-    // Reason account may be blacklisted
-    static AccountBlacklistReason = {
-      ABL_NONE: 0,
-      ABL_SPAM: 1,
-      ABL_SAFEtY: 2,
-      ABL_MISC: 3
-    };
-
-    // Collection of flags
-    static Flags = {
-
-      // Enable this flag if the user account
-      // has WebAssembly application turned
-      // on
-      ACF_WASM_ENGINE_ALLOWED: 0x0001,
-      
-      // Enable if the user has opted into
-      // data collection for platforms such
-      // as Stoat or Discord.
-      ACF_DATA_WEBHOOK_OPT_IN: 0x0002,
-
-      // Enable if the user's preferences
-      // indicate dark mode
-      ACF_DARK_MODE: 0x0004,
-
-      // Enable if the user has Large Icons
-      // enabled.
-      ACF_LARGE_ICONS: 0x0008,
-
-      // Set if the Web App has fully
-      // installed the 16-bit module.
-      ACF_IMOD_INSTALLED: 0x0010
-
-    };
-
-    // Constructor
     constructor()
     {
       super();
-      this.username = "Annonymous";
-      this.display_name = "Annonymous";
     }
-
-    // The account username
+    get api_key()
+    {
+      return this.get_string(0, 32);
+    }
+    set api_key(v)
+    {
+      if (typeof(v) != "string") return;
+      this.put_string(0, 32, v);
+    }
     get username()
     {
-      return this.get_string(0, 16);
+      return this.get_string(32, 16);
     }
-    set username(username)
+    set username(v)
     {
-      this.set_string(0, 16, username);
-    }
-
-    // The display name
-    get display_name()
-    {
-      return this.get_string(16, 48);
-    }
-    set display_name(name)
-    {
-      this.set_string(16, 48, name);)
+      this.put_string(32, 16, v);
     }
 
-    // A single byte to determine the
-    // account restrictions
-    get restriction_byte()
+    get position()
     {
-      var mem = new DataView(this.memory);
-      return mem.getUint8(64);
+      var dv = new DataView(this.memory);
+      return dv.getBigInt64(48);
     }
-    set restriction_byte(v)
+    set position(v)
     {
-      if (typeof(v) != "number") return;
-      v = Math.floor(v) & 0xFF;
-      var mem = new DataView(this.memory);
-      mem.setUint8(64, v);
-    }
-
-    // Flags
-    get flags()
-    {
-      var mem = new DataView(this.memory);
-      return mem.getUint16(65);
-    }
-    set flags(v)
-    {
-      var mem = new DataView(this.memory);
-      mem.setUint16(65, v);
+      if (typeof(v) != "bigint") return;
+      var dv = new DataView(this.memory);
+      dv.setBigInt64(48, v);
     }
   };
 })(); // Async run program
