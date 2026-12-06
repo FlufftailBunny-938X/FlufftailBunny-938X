@@ -1,0 +1,18 @@
+{
+    "general": {
+        "name": "Ty",
+        "gender": "male",
+        "character_class": "cybermancer",
+        "perchance_url": "https://perchance.org/ai-character-chat?data=Ty~4c03bd9982bd855828360b7f0d796bbc.gz"
+    },
+    "stats": {
+        "social": 0,
+        "programming": 0,
+        "design": 0,
+        "combat": 0,
+        "literature": 0,
+        "culinary": 0,
+        "exploration": 0,
+        "cybersecurity": 0
+    }
+}
